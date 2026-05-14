@@ -9,7 +9,7 @@ const makeTitle = (language, sourceCode) => {
 
 export const analyze = asyncHandler(async (req, res) => {
   const { language, sourceCode, runtimeError = "", question = "", sessionId } = req.body;
-  const aiResult = await analyzeBug({ language, sourceCode, runtimeError, question });
+  const { aiResult, demoMode = false } = await analyzeBug({ language, sourceCode, runtimeError, question });
 
   const userMessage = [
     question || "Analyze this bug.",
@@ -33,6 +33,7 @@ export const analyze = asyncHandler(async (req, res) => {
     session.sourceCode = sourceCode;
     session.runtimeError = runtimeError;
     session.aiResult = aiResult;
+    session.demoMode = demoMode;
     session.messages.push({ role: "user", content: userMessage }, { role: "assistant", content: assistantMessage });
     await session.save();
   } else {
@@ -42,6 +43,7 @@ export const analyze = asyncHandler(async (req, res) => {
       language,
       sourceCode,
       runtimeError,
+      demoMode,
       aiResult,
       messages: [
         { role: "user", content: userMessage },
@@ -50,12 +52,12 @@ export const analyze = asyncHandler(async (req, res) => {
     });
   }
 
-  res.json({ session, aiResult });
+  res.json({ session, aiResult, demoMode });
 });
 
 export const listSessions = asyncHandler(async (req, res) => {
   const sessions = await ChatSession.find({ user: req.user._id })
-    .select("title language aiResult.summary updatedAt createdAt")
+    .select("title language aiResult.summary demoMode updatedAt createdAt")
     .sort({ updatedAt: -1 })
     .limit(50);
 

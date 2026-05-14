@@ -1,6 +1,6 @@
 # AI Bug Fixing Assistant
 
-A production-ready MERN stack AI debugging workspace powered by Google Gemini. It includes JWT auth, protected routes, Monaco editing, file uploads, chat history, markdown AI responses, Gemini integration, MongoDB persistence, rate limiting, and deployment-ready configuration for Vercel, Render, and MongoDB Atlas.
+A production-ready MERN stack AI debugging SaaS workspace powered by OpenAI with automatic demo fallback responses. It includes JWT auth, protected routes, a premium landing page, Monaco editing, file uploads, chat history, markdown AI responses, MongoDB persistence, rate limiting, and deployment-ready configuration for Vercel, Render, and MongoDB Atlas.
 
 ## Tech Stack
 
@@ -8,7 +8,8 @@ A production-ready MERN stack AI debugging workspace powered by Google Gemini. I
 - Backend: Node.js, Express.js, MVC structure
 - Database: MongoDB Atlas with Mongoose
 - Auth: JWT and bcrypt
-- AI: Google Gemini API (`gemini-2.0-flash`)
+- AI: OpenAI API (`gpt-4.1-mini`)
+- Demo mode: realistic AI debugging responses activate automatically if OpenAI is unavailable
 - Deployment: Vercel frontend, Render backend
 
 ## Folder Structure
@@ -61,7 +62,7 @@ cp client/.env.example client/.env
 ```env
 MONGODB_URI=mongodb+srv://USER:PASSWORD@cluster.mongodb.net/ai-bug-assistant
 JWT_SECRET=replace_with_a_long_random_secret
-GEMINI_API_KEY=your-gemini-api-key
+OPENAI_API_KEY=sk-your-openai-api-key
 CLIENT_URL=http://localhost:5173
 ```
 
@@ -128,4 +129,6 @@ The included `server/render.yaml` can also be used as a Render blueprint.
 - Supported languages: JavaScript, Python, Java, C++
 - Uploaded files are limited to source-like text files.
 - AI requests are protected by JWT and a stricter rate limit.
+- If OpenAI is unavailable or returns malformed output, the backend returns a portfolio-safe demo response and marks the session with `demoMode`.
+- If OpenAI returns `401 Incorrect API key`, create a fresh key in the OpenAI dashboard, replace `OPENAI_API_KEY` in `server/.env`, and restart the backend process.
 - Never commit real `.env` files.

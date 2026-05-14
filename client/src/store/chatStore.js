@@ -15,6 +15,7 @@ export const useChatStore = create((set, get) => ({
   runtimeError: "TypeError: Reduce of empty array with no initial value",
   question: "Explain the bug, fix it, check security risks, and generate tests.",
   aiResult: null,
+  demoMode: false,
   loading: false,
   setField: (field, value) => set({ [field]: value }),
   loadSessions: async () => {
@@ -29,7 +30,8 @@ export const useChatStore = create((set, get) => ({
       language: session.language,
       sourceCode: session.sourceCode,
       runtimeError: session.runtimeError || "",
-      aiResult: session.aiResult
+      aiResult: session.aiResult,
+      demoMode: Boolean(session.demoMode)
     });
   },
   analyze: async () => {
@@ -43,7 +45,7 @@ export const useChatStore = create((set, get) => ({
         question,
         sessionId: activeSession?._id
       });
-      set({ aiResult: data.aiResult, activeSession: data.session, loading: false });
+      set({ aiResult: data.aiResult, demoMode: Boolean(data.demoMode), activeSession: data.session, loading: false });
       await get().loadSessions();
       return data.aiResult;
     } catch (error) {
@@ -61,13 +63,15 @@ export const useChatStore = create((set, get) => ({
       language: file.language,
       sourceCode: file.content,
       activeSession: null,
-      aiResult: null
+      aiResult: null,
+      demoMode: false
     });
   },
   newSession: () => {
     set({
       activeSession: null,
       aiResult: null,
+      demoMode: false,
       language: "javascript",
       sourceCode: starterCode,
       runtimeError: "",

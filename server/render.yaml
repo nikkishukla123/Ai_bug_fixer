@@ -18,7 +18,7 @@ services:
         sync: false
       - key: JWT_EXPIRES_IN
         value: 7d
-      - key: GEMINI_API_KEY
+      - key: OPENAI_API_KEY
         sync: false
       - key: CLIENT_URL
         sync: false

@@ -41,6 +41,10 @@ const chatSessionSchema = new mongoose.Schema(
       type: String,
       default: ""
     },
+    demoMode: {
+      type: Boolean,
+      default: false
+    },
     messages: [chatMessageSchema],
     aiResult: {
       summary: String,
